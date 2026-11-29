@@ -22,13 +22,12 @@ require __DIR__ . '/includes/header.php';
           <div class="text-center mb-4"><i class="bi bi-person-lock fs-1 text-maroon"></i><h2 class="h3">Staff Login</h2><p class="text-muted small mb-0">Authorised staff only.</p></div>
           <?= flash_render() ?>
           <?php if ($error): ?><div class="alert alert-danger py-2"><?= e($error) ?></div><?php endif; ?>
-          <form method="post" autocomplete="off">
+          <form method="post" >
             <?= csrf_field() ?>
             <div class="mb-3"><label class="form-label" for="login">Username or email</label>
-              <div class="input-group"><input type="password" class="form-control" id="login" name="login" required autofocus autocomplete="off">
-                <button class="btn btn-outline-secondary" type="button" data-toggle-password="#login" aria-label="Show or hide username"><i class="bi bi-eye"></i></button></div></div>
+              <input type="text" class="form-control" id="login" name="login" required autofocus autocomplete="username"></div>
             <div class="mb-3"><label class="form-label" for="password">Password</label>
-              <div class="input-group"><input type="password" class="form-control" id="password" name="password" required>
+              <div class="input-group"><input type="password" class="form-control" id="password" name="password" required autocomplete="current-password">
                 <button class="btn btn-outline-secondary" type="button" data-toggle-password="#password" aria-label="Show or hide password"><i class="bi bi-eye"></i></button></div></div>
             <div class="d-flex justify-content-between mb-3">
               <div class="form-check"><input class="form-check-input" type="checkbox" id="remember" name="remember"><label class="form-check-label" for="remember">Remember me</label></div>
