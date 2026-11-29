@@ -16,6 +16,18 @@ document.querySelectorAll('form[data-confirm]').forEach(function (f) {
   });
 });
 
+// Auto-submit a form when a select changes (replaces inline onchange handlers)
+document.querySelectorAll('select[data-autosubmit]').forEach(function (s) {
+  s.addEventListener('change', function () { if (s.form) s.form.submit(); });
+});
+
+// Confirm before buttons that delete things (replaces inline onclick handlers)
+document.querySelectorAll('[data-confirm-click]').forEach(function (b) {
+  b.addEventListener('click', function (e) {
+    if (!window.confirm(b.getAttribute('data-confirm-click'))) e.preventDefault();
+  });
+});
+
 // Live image preview on file inputs
 document.querySelectorAll('input[type=file][data-preview]').forEach(function (inp) {
   inp.addEventListener('change', function () {

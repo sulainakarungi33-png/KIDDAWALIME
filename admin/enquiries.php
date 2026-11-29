@@ -35,7 +35,7 @@ $badge = ['new' => 'danger', 'read' => 'secondary', 'responded' => 'success'];
   <form method="post" class="d-flex flex-wrap gap-2"><?= csrf_field() ?><input type="hidden" name="enquiry_id" value="<?= (int)$enq['enquiry_id'] ?>">
     <button class="btn btn-sm btn-outline-secondary" name="action" value="read">Mark as read</button>
     <button class="btn btn-sm btn-success" name="action" value="responded">Mark as responded</button>
-    <button class="btn btn-sm btn-outline-danger" name="action" value="delete" onclick="return confirm('Delete this enquiry permanently?')">Delete</button>
+    <button class="btn btn-sm btn-outline-danger" name="action" value="delete" data-confirm-click="Delete this enquiry permanently?">Delete</button>
     <a class="btn btn-sm btn-outline-maroon ms-auto" href="mailto:<?= e($enq['email']) ?>?subject=<?= rawurlencode('Re: ' . $enq['subject']) ?>">Reply by email</a>
   </form>
 </div></div>

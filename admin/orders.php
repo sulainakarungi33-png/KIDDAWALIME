@@ -96,7 +96,7 @@ $badge = ['new' => 'danger', 'confirmed' => 'primary', 'completed' => 'success',
       <td><?= e($o['product_name']) ?><br><small class="text-muted"><?= e($o['category_name']) ?></small></td>
       <td><?= (int)$o['quantity'] ?></td><td class="text-nowrap"><?= e(money($o['total'])) ?></td><td class="text-nowrap"><?= e($o['needed_by']) ?></td>
       <td><form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="status"><input type="hidden" name="order_id" value="<?= (int)$o['order_id'] ?>">
-        <select name="status" class="form-select form-select-sm" onchange="this.form.submit()"><?php foreach ($statuses as $s): ?><option value="<?= $s ?>" <?= $o['status'] === $s ? 'selected' : '' ?>><?= ucfirst($s) ?></option><?php endforeach; ?></select></form></td>
+        <select name="status" class="form-select form-select-sm" data-autosubmit><?php foreach ($statuses as $s): ?><option value="<?= $s ?>" <?= $o['status'] === $s ? 'selected' : '' ?>><?= ucfirst($s) ?></option><?php endforeach; ?></select></form></td>
       <td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-maroon" href="?edit=<?= (int)$o['order_id'] ?>"><i class="bi bi-pencil"></i></a>
         <form method="post" class="d-inline" data-confirm="Delete this order?"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="order_id" value="<?= (int)$o['order_id'] ?>"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form></td>
     </tr>

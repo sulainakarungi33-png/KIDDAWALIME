@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $users = db()->query('SELECT * FROM users ORDER BY role, full_name')->fetchAll();
 ?>
-<div class="alert alert-info small"><strong>Roles:</strong> Administrators have full access. Staff can manage products and customer enquiries only (categories, website content, slider and staff accounts are administrator-only). To reset a password, enter a new one in the row and press Save.</div>
+<div class="alert alert-info small"><strong>Roles:</strong> Administrators have full access. Staff can manage products, customer orders, enquiries and blog articles (categories, website content, the homepage slider and staff accounts are administrator-only). To reset a password, enter a new one in the row and press Save.</div>
 <div class="card border-0 shadow-sm mb-4"><div class="card-body"><h2 class="h5">Create account</h2>
   <form method="post" class="row g-2"><?= csrf_field() ?><input type="hidden" name="action" value="create">
     <div class="col-md-3"><input class="form-control" name="full_name" placeholder="Full name" required></div>
@@ -66,7 +66,7 @@ $users = db()->query('SELECT * FROM users ORDER BY role, full_name')->fetchAll()
       <td><select form="u<?= (int)$u['user_id'] ?>" class="form-select form-select-sm" name="status"><option value="active" <?= $u['status'] === 'active' ? 'selected' : '' ?>>Active</option><option value="inactive" <?= $u['status'] === 'inactive' ? 'selected' : '' ?>>Inactive</option></select></td>
       <td><input form="u<?= (int)$u['user_id'] ?>" type="password" class="form-control form-control-sm" name="password" placeholder="(unchanged)" autocomplete="new-password"></td>
       <td class="text-end text-nowrap"><button form="u<?= (int)$u['user_id'] ?>" class="btn btn-sm btn-outline-maroon" name="action" value="edit">Save</button>
-        <button form="u<?= (int)$u['user_id'] ?>" class="btn btn-sm btn-outline-danger" name="action" value="delete" onclick="return confirm('Delete this account?')"><i class="bi bi-trash"></i></button></td>
+        <button form="u<?= (int)$u['user_id'] ?>" class="btn btn-sm btn-outline-danger" name="action" value="delete" data-confirm-click="Delete this account?"><i class="bi bi-trash"></i></button></td>
     </tr>
   <?php endforeach; ?></tbody></table></div></div>
 <?php require __DIR__ . '/_bottom.php'; ?>
