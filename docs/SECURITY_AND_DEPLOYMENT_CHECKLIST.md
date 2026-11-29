@@ -20,7 +20,7 @@
 
 ## You must still do on the live server (needs your own accounts - screenshot each as dated evidence)
 1. **Domain + DNS**: register the domain, point nameservers to the host.
-2. **cPanel**: create the MySQL database/user, import `kidawalime_bakery_db_cpanel.sql`, create a staging subdomain, take a backup.
+2. **cPanel**: create the MySQL database/user, import `kiddawalime_cpanel.sql`, create a staging subdomain, take a backup.
 3. **Email**: create two accounts (e.g. info@ and orders@) and test send/receive in webmail.
 4. **SSL**: install a certificate (AutoSSL / Let's Encrypt) and check for no mixed-content warnings.
 5. **Firewall / malware scan**: enable an available tool (e.g. Imunify360, ModSecurity, or a plugin-independent scanner your host provides); schedule automated backups (JetBackup / cPanel Backup) and demonstrate a restore.
