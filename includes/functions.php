@@ -181,6 +181,16 @@ function flash_render(): string
 
 /* ---------- Input helpers ---------- */
 function post(string $k): string { return trim((string)($_POST[$k] ?? '')); }
+/** Email the bakery when a new order/enquiry arrives. Silent if the server cannot send mail (e.g. localhost). */
+function notify_staff(string $subject, string $body, string $replyTo = ''): void
+{
+    $to = setting('email');
+    if (!filter_var($to, FILTER_VALIDATE_EMAIL)) { return; }
+    $clean = static fn(string $s): string => trim(preg_replace('/[\r\n]+/', ' ', $s));
+    $headers = 'Content-Type: text/plain; charset=UTF-8';
+    if (filter_var($replyTo, FILTER_VALIDATE_EMAIL)) { $headers .= "\r\nReply-To: " . $replyTo; }
+    @mail($to, '=?UTF-8?B?' . base64_encode($clean($subject)) . '?=', $body, $headers);
+}
 function availability_label(string $a): string
 {
     return ['available' => 'Available', 'out_of_stock' => 'Out of stock', 'made_to_order' => 'Made to order'][$a] ?? $a;
