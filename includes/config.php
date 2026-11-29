@@ -32,7 +32,7 @@ if (PHP_SAPI !== 'cli' && !headers_sent()) {
     header("Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; "
         . "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; "
         . "font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; "
-        . "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+        . "script-src 'self' https://cdn.jsdelivr.net; "
         . "frame-src https://www.google.com; form-action 'self'; base-uri 'self'; frame-ancestors 'self'");
     if (!empty($_SERVER['HTTPS'])) { header('Strict-Transport-Security: max-age=31536000'); }
     header_remove('X-Powered-By');

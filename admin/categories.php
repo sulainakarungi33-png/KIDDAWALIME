@@ -48,7 +48,7 @@ $cats = db()->query('SELECT c.*, (SELECT COUNT(*) FROM products p WHERE p.catego
         <td><?= (int)$c['n'] ?></td>
         <td class="text-end text-nowrap">
           <button form="f<?= (int)$c['category_id'] ?>" class="btn btn-sm btn-outline-maroon" name="action" value="edit">Save</button>
-          <button form="f<?= (int)$c['category_id'] ?>" class="btn btn-sm btn-outline-danger" name="action" value="delete" onclick="return confirm('Delete this category?')"><i class="bi bi-trash"></i></button>
+          <button form="f<?= (int)$c['category_id'] ?>" class="btn btn-sm btn-outline-danger" name="action" value="delete" data-confirm-click="Delete this category?"><i class="bi bi-trash"></i></button>
         </td>
       </tr>
     <?php endforeach; ?></tbody></table></div></div></div>
