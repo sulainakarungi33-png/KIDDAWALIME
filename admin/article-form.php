@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $slug = slugify(post('slug') !== '' ? post('slug') : $in['title']);
     if ($in['title'] === '' || mb_strlen($in['title']) > 200) $errors[] = 'Title is required (max 200 characters).';
     if (mb_strlen($in['excerpt']) > 300) $errors[] = 'Excerpt must be 300 characters or fewer (used as the meta description).';
-    if (str_word_count($in['body']) < 50) $errors[] = 'Article body is too short.';
+    if (str_word_count($in['body']) < 500) $errors[] = 'Article body must be at least 500 words (currently ' . str_word_count($in['body']) . ').';
     [$img, $imgErr] = upload_image($_FILES['image'] ?? [], 'articles');
     if ($imgErr) $errors[] = $imgErr;
     $chk = db()->prepare('SELECT COUNT(*) FROM articles WHERE slug=? AND article_id<>?'); $chk->execute([$slug, $id]);
