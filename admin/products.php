@@ -8,9 +8,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (($_POST['action'] ?? '') === 'delete' && $id) {
         $st = db()->prepare('SELECT image FROM products WHERE product_id = ?'); $st->execute([$id]);
         if ($row = $st->fetch()) {
-            db()->prepare('DELETE FROM products WHERE product_id = ?')->execute([$id]);
-            delete_image($row['image'], 'products');
-            flash('success', 'Product deleted.');
+            try {
+                db()->prepare('DELETE FROM products WHERE product_id = ?')->execute([$id]);
+                delete_image($row['image'], 'products');
+                flash('success', 'Product deleted.');
+            } catch (PDOException $e) {
+                flash('danger', 'This product has orders, so it cannot be deleted. Set it to "Out of stock" instead.');
+            }
         }
     } elseif (($_POST['action'] ?? '') === 'availability' && $id) {
         $a = $_POST['availability'] ?? '';
@@ -46,7 +50,7 @@ $rows = $st->fetchAll();
       <td><?= e(money($p['price'])) ?></td>
       <td>
         <form method="post" class="d-flex gap-1"><?= csrf_field() ?><input type="hidden" name="action" value="availability"><input type="hidden" name="product_id" value="<?= (int)$p['product_id'] ?>">
-          <select name="availability" class="form-select form-select-sm" onchange="this.form.submit()">
+          <select name="availability" class="form-select form-select-sm" data-autosubmit>
             <?php foreach (['available', 'out_of_stock', 'made_to_order'] as $a): ?><option value="<?= $a ?>" <?= $p['availability'] === $a ? 'selected' : '' ?>><?= e(availability_label($a)) ?></option><?php endforeach; ?>
           </select></form>
       </td>
