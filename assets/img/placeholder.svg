@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#f7efe3"/>
+  <circle cx="200" cy="150" r="70" fill="#fff" stroke="#e8b923" stroke-width="4"/>
+  <path d="M150 165c0-28 20-45 50-45s50 17 50 45z" fill="#7b1e2b"/>
+  <path d="M175 120c4-14 15-20 25-20s21 6 25 20" fill="none" stroke="#2e7d32" stroke-width="6" stroke-linecap="round"/>
+  <text x="200" y="262" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#7b1e2b">Kidawalime Bakery</text>
+</svg>

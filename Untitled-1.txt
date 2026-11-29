@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register Campuses</title>
+<style>
+    body {
+            }
+    table td {
+        font-size: 26px;
+        padding: 5px 10px 5px 0;
+    }
+    input[type="text"], select {
+        font-size: 22px;
+        padding: 5px;
+        border: 1px solid #999;
+        background: #F2F2F2;
+    }
+    #campusID {
+        width: 200px;
+    }
+    #campusName {
+        width: 300px;
+    }
+    button {
+        font-size: 22px;
+        padding: 5px 15px;
+        margin-right: 80px;
+        cursor: pointer;
+    }
+</style>
