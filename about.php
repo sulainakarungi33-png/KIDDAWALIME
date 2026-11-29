@@ -20,12 +20,6 @@ $why = pipe_list(content('about_why')['content']);
       <div class="col-lg-7">
         <h2><?= e($c['title']) ?></h2>
         <p class="lead"><?= nl2br(e($c['content'])) ?></p>
-        <?php if ($key === 'about_intro'): ?>
-        <p class="mt-3 mb-0"><strong>Mr Kagame</strong></p>
-        <?php endif; ?>
-        <?php if ($key === 'about_history'): ?>
-        <p class="mt-3 mb-0"><strong>Mr MUGIMBA SIMON</strong> <span class="text-muted">(Operation secretary)</span></p>
-        <?php endif; ?>
       </div>
       <div class="col-lg-5"><img class="welcome-img" src="<?= e(img_url($c['image'] ?? null, 'content')) ?>" alt="<?= e($c['title']) ?>" loading="lazy"></div>
     </div>

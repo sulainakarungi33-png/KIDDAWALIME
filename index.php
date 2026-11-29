@@ -40,6 +40,7 @@ $whyIcons = ['bi-clock-history', 'bi-award', 'bi-basket', 'bi-cake2', 'bi-emoji-
       </div>
       <?php endforeach; ?>
     </div>
+    <button type="button" class="carousel-toggle" data-carousel-toggle aria-label="Pause slideshow"><i class="bi bi-pause-fill"></i></button>
     <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span><span class="visually-hidden">Previous</span></button>
     <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span><span class="visually-hidden">Next</span></button>
   </div>
@@ -52,11 +53,10 @@ $whyIcons = ['bi-clock-history', 'bi-award', 'bi-basket', 'bi-cake2', 'bi-emoji-
     <div class="col-lg-6">
         <h2><?= e($welcome['title']) ?></h2>
         <p class="lead"><?= nl2br(e($welcome['content'])) ?></p>
-        <p class="mt-3 mb-0"><strong>Mr MUGIMBA SIMON</strong> <span class="text-muted">(Operation secretary)</span></p>
         <a href="<?= url('about.php') ?>" class="btn btn-outline-maroon rounded-pill px-4">Learn More About Us</a>
       </div>
       <div class="col-lg-6">
-        <img class="welcome-img" src="<?= e(img_url($welcome['image'] ?? null, 'content')) ?>" alt="Kidawalime Bakery products">
+        <img class="welcome-img" src="<?= e(img_url($welcome['image'] ?? null, 'content')) ?>" alt="Fresh bread, buns and cakes from Kidawalime Bakery" width="800" height="800">
       </div>
     </div>
   </div>
@@ -64,7 +64,7 @@ $whyIcons = ['bi-clock-history', 'bi-award', 'bi-basket', 'bi-cake2', 'bi-emoji-
 
 <section class="section bg-cream">
   <div class="container">
-    <div class="section-title"><h2></h2></div>
+    <div class="section-title"><h2>Our Featured Products</h2></div>
     <div class="row g-4">
       <?php foreach ($featured as $p): ?>
         <div class="col-sm-6 col-lg-4"><?php include __DIR__ . '/includes/product_card.php'; ?></div>
@@ -88,7 +88,7 @@ $whyIcons = ['bi-clock-history', 'bi-award', 'bi-basket', 'bi-cake2', 'bi-emoji-
 <?php if ($latest): ?>
 <section class="section bg-cream">
   <div class="container">
-    <div class="section-title"><h2>How to choose a product</h2></div>
+    <div class="section-title"><h2>From Our Blog</h2></div>
     <div class="row g-4">
       <?php foreach ($latest as $a): ?>
         <div class="col-md-6 col-lg-4"><div class="card product-card"><div class="card-body d-flex flex-column">
